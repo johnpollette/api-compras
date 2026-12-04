@@ -1,0 +1,4086 @@
+{
+  "meta": {
+    "funcionalidade": "Compras",
+    "url": "http://localhost:3000",
+    "swagger": "src/docs/swagger.json",
+    "versao_swagger": "OpenAPI 3.0.3",
+    "titulo_swagger": "API de Compras",
+    "dados_banco": "Produtos e Usuarios",
+    "arquivo_dados": "README.md",
+    "executado_em": "2026-12-04T16:43:20.512Z",
+    "total_variacoes": 39,
+    "variacoes_sem_caso": [],
+    "casos_fora_do_inventario": [],
+    "resumo": {
+      "testes": 39,
+      "conforme": 38,
+      "nao_conforme": 0,
+      "nao_verificado": 0,
+      "nao_executado": 1,
+      "erro_execucao": 0,
+      "com_avisos": 0
+    }
+  },
+  "casos": [
+    {
+      "id": "PREP01",
+      "titulo": "Login da Ana para obter token",
+      "operacao": "POST /auth/login",
+      "status_esperado": null,
+      "como_provocar": "",
+      "preparacao": true,
+      "executado": true,
+      "erros": [],
+      "avisos": [],
+      "status_documentados": [
+        "200",
+        "400",
+        "401"
+      ],
+      "requisicao": {
+        "metodo": "POST",
+        "url": "http://localhost:3000/auth/login",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "corpo": {
+          "email": "ana@compras.com",
+          "password": "senha123"
+        }
+      },
+      "resposta": {
+        "status": 200,
+        "content_type": "application/json; charset=utf-8",
+        "tempo_ms": 78,
+        "corpo_vazio": false,
+        "corpo_e_json": true,
+        "corpo": {
+          "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjEsImVtYWlsIjoiYW5hQGNvbXByYXMuY29tIiwibmFtZSI6IkFuYSBTb3V6YSIsImlhdCI6MTc5NjQwMjYwMCwiZXhwIjoxNzk2NDA2MjAwfQ.1O-X3PmW1Joyi0VFjOWQV4ExeVL0wikVeO9mdySOGNg",
+          "tokenType": "Bearer",
+          "expiresIn": "1h",
+          "user": {
+            "id": 1,
+            "name": "Ana Souza",
+            "email": "ana@compras.com",
+            "createdAt": "2026-12-04T16:42:10.539Z"
+          }
+        }
+      },
+      "resultado": "preparação"
+    },
+    {
+      "id": "CT01",
+      "titulo": "Health check com API saudável",
+      "operacao": "GET /health",
+      "status_esperado": "200",
+      "como_provocar": "API de pé com banco em memória carregado",
+      "preparacao": false,
+      "executado": true,
+      "erros": [],
+      "avisos": [],
+      "status_documentados": [
+        "200",
+        "503"
+      ],
+      "schema_esperado": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "UP",
+              "DOWN"
+            ]
+          },
+          "timestamp": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "uptimeSeconds": {
+            "type": "integer"
+          },
+          "checks": {
+            "type": "object",
+            "properties": {
+              "database": {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "UP",
+                      "DOWN"
+                    ]
+                  },
+                  "type": {
+                    "type": "string",
+                    "example": "in-memory"
+                  },
+                  "records": {
+                    "type": "object",
+                    "example": {
+                      "users": 10,
+                      "products": 25,
+                      "purchases": 40
+                    }
+                  }
+                }
+              },
+              "memory": {
+                "type": "object",
+                "properties": {
+                  "rssMb": {
+                    "type": "integer"
+                  },
+                  "heapUsedMb": {
+                    "type": "integer"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "content_type_esperado": "application/json",
+      "descricao_status": "API saudável",
+      "requisicao": {
+        "metodo": "GET",
+        "url": "http://localhost:3000/health",
+        "headers": {}
+      },
+      "resposta": {
+        "status": 200,
+        "content_type": "application/json; charset=utf-8",
+        "tempo_ms": 3,
+        "corpo_vazio": false,
+        "corpo_e_json": true,
+        "corpo": {
+          "status": "UP",
+          "timestamp": "2026-12-04T16:43:20.314Z",
+          "uptimeSeconds": 70,
+          "checks": {
+            "database": {
+              "status": "UP",
+              "type": "in-memory",
+              "records": {
+                "users": 3,
+                "products": 8,
+                "purchases": 3
+              }
+            },
+            "memory": {
+              "rssMb": 52,
+              "heapUsedMb": 10
+            }
+          }
+        }
+      },
+      "status_recebido": "200",
+      "status_schema_aplicado": "200",
+      "schema_aplicado": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "UP",
+              "DOWN"
+            ]
+          },
+          "timestamp": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "uptimeSeconds": {
+            "type": "integer"
+          },
+          "checks": {
+            "type": "object",
+            "properties": {
+              "database": {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "UP",
+                      "DOWN"
+                    ]
+                  },
+                  "type": {
+                    "type": "string",
+                    "example": "in-memory"
+                  },
+                  "records": {
+                    "type": "object",
+                    "example": {
+                      "users": 10,
+                      "products": 25,
+                      "purchases": 40
+                    }
+                  }
+                }
+              },
+              "memory": {
+                "type": "object",
+                "properties": {
+                  "rssMb": {
+                    "type": "integer"
+                  },
+                  "heapUsedMb": {
+                    "type": "integer"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "resultado": "conforme"
+    },
+    {
+      "id": "CT02",
+      "titulo": "",
+      "operacao": "GET /health",
+      "status_esperado": "503",
+      "como_provocar": "",
+      "preparacao": false,
+      "executado": false,
+      "erros": [],
+      "avisos": [],
+      "status_documentados": [
+        "200",
+        "503"
+      ],
+      "schema_esperado": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "UP",
+              "DOWN"
+            ]
+          },
+          "timestamp": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "uptimeSeconds": {
+            "type": "integer"
+          },
+          "checks": {
+            "type": "object",
+            "properties": {
+              "database": {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "UP",
+                      "DOWN"
+                    ]
+                  },
+                  "type": {
+                    "type": "string",
+                    "example": "in-memory"
+                  },
+                  "records": {
+                    "type": "object",
+                    "example": {
+                      "users": 10,
+                      "products": 25,
+                      "purchases": 40
+                    }
+                  }
+                }
+              },
+              "memory": {
+                "type": "object",
+                "properties": {
+                  "rssMb": {
+                    "type": "integer"
+                  },
+                  "heapUsedMb": {
+                    "type": "integer"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "content_type_esperado": "application/json",
+      "descricao_status": "API com problemas",
+      "resultado": "não executado",
+      "motivo": "Exige o banco em memória indisponível; não há como provocar de forma controlada sem alterar a aplicação"
+    },
+    {
+      "id": "CT03",
+      "titulo": "Cadastro de usuário novo",
+      "operacao": "POST /auth/register",
+      "status_esperado": "201",
+      "como_provocar": "E-mail único gerado com timestamp",
+      "preparacao": false,
+      "executado": true,
+      "erros": [],
+      "avisos": [],
+      "status_documentados": [
+        "201",
+        "400",
+        "409"
+      ],
+      "schema_esperado": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "example": 1
+          },
+          "name": {
+            "type": "string",
+            "example": "Nome do Usuário"
+          },
+          "email": {
+            "type": "string",
+            "example": "usuario@exemplo.com"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "content_type_esperado": "application/json",
+      "descricao_status": "Usuário cadastrado",
+      "requisicao": {
+        "metodo": "POST",
+        "url": "http://localhost:3000/auth/register",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "corpo": {
+          "name": "Teste Schema",
+          "email": "schema17964026003170@teste.com",
+          "password": "senha123"
+        }
+      },
+      "resposta": {
+        "status": 201,
+        "content_type": "application/json; charset=utf-8",
+        "tempo_ms": 65,
+        "corpo_vazio": false,
+        "corpo_e_json": true,
+        "corpo": {
+          "id": 4,
+          "name": "Teste Schema",
+          "email": "schema17964026003170@teste.com",
+          "createdAt": "2026-12-04T16:43:20.380Z"
+        }
+      },
+      "status_recebido": "201",
+      "status_schema_aplicado": "201",
+      "schema_aplicado": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "example": 1
+          },
+          "name": {
+            "type": "string",
+            "example": "Nome do Usuário"
+          },
+          "email": {
+            "type": "string",
+            "example": "usuario@exemplo.com"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "resultado": "conforme"
+    },
+    {
+      "id": "CT04",
+      "titulo": "Cadastro sem campo obrigatório",
+      "operacao": "POST /auth/register",
+      "status_esperado": "400",
+      "como_provocar": "Corpo sem o campo obrigatório password",
+      "preparacao": false,
+      "executado": true,
+      "erros": [],
+      "avisos": [],
+      "status_documentados": [
+        "201",
+        "400",
+        "409"
+      ],
+      "schema_esperado": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string",
+            "example": "Dados de compra inválidos"
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "example": [
+              "items[0].quantity deve ser um inteiro maior que zero"
+            ]
+          },
+          "requestId": {
+            "type": "string",
+            "example": "0f8f7b9c-2f0e-4c9e-9f7e-1d2a3b4c5d6e"
+          }
+        }
+      },
+      "content_type_esperado": "application/json",
+      "descricao_status": "Requisição inválida",
+      "requisicao": {
+        "metodo": "POST",
+        "url": "http://localhost:3000/auth/register",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "corpo": {
+          "name": "Teste Schema",
+          "email": "schema17964026003821@teste.com"
+        }
+      },
+      "resposta": {
+        "status": 400,
+        "content_type": "application/json; charset=utf-8",
+        "tempo_ms": 4,
+        "corpo_vazio": false,
+        "corpo_e_json": true,
+        "corpo": {
+          "error": "Dados de cadastro inválidos",
+          "details": [
+            "password é obrigatório e deve ter ao menos 6 caracteres"
+          ],
+          "requestId": "ce4e4a1d-bbbe-46b8-812c-f1d6f800deb9"
+        }
+      },
+      "status_recebido": "400",
+      "status_schema_aplicado": "400",
+      "schema_aplicado": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string",
+            "example": "Dados de compra inválidos"
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "example": [
+              "items[0].quantity deve ser um inteiro maior que zero"
+            ]
+          },
+          "requestId": {
+            "type": "string",
+            "example": "0f8f7b9c-2f0e-4c9e-9f7e-1d2a3b4c5d6e"
+          }
+        }
+      },
+      "resultado": "conforme"
+    },
+    {
+      "id": "CT05",
+      "titulo": "Cadastro com e-mail já existente",
+      "operacao": "POST /auth/register",
+      "status_esperado": "409",
+      "como_provocar": "E-mail da Ana, já cadastrado no seed",
+      "preparacao": false,
+      "executado": true,
+      "erros": [],
+      "avisos": [],
+      "status_documentados": [
+        "201",
+        "400",
+        "409"
+      ],
+      "schema_esperado": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string",
+            "example": "Dados de compra inválidos"
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "example": [
+              "items[0].quantity deve ser um inteiro maior que zero"
+            ]
+          },
+          "requestId": {
+            "type": "string",
+            "example": "0f8f7b9c-2f0e-4c9e-9f7e-1d2a3b4c5d6e"
+          }
+        }
+      },
+      "content_type_esperado": "application/json",
+      "descricao_status": "Email já cadastrado",
+      "requisicao": {
+        "metodo": "POST",
+        "url": "http://localhost:3000/auth/register",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "corpo": {
+          "name": "Ana Souza",
+          "email": "ana@compras.com",
+          "password": "senha123"
+        }
+      },
+      "resposta": {
+        "status": 409,
+        "content_type": "application/json; charset=utf-8",
+        "tempo_ms": 3,
+        "corpo_vazio": false,
+        "corpo_e_json": true,
+        "corpo": {
+          "error": "Email já cadastrado",
+          "requestId": "3bca5e67-d26a-46d0-ae28-1c73c16cdb6a"
+        }
+      },
+      "status_recebido": "409",
+      "status_schema_aplicado": "409",
+      "schema_aplicado": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string",
+            "example": "Dados de compra inválidos"
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "example": [
+              "items[0].quantity deve ser um inteiro maior que zero"
+            ]
+          },
+          "requestId": {
+            "type": "string",
+            "example": "0f8f7b9c-2f0e-4c9e-9f7e-1d2a3b4c5d6e"
+          }
+        }
+      },
+      "resultado": "conforme"
+    },
+    {
+      "id": "CT06",
+      "titulo": "Login com credenciais válidas",
+      "operacao": "POST /auth/login",
+      "status_esperado": "200",
+      "como_provocar": "Credenciais da Ana listadas no README",
+      "preparacao": false,
+      "executado": true,
+      "erros": [],
+      "avisos": [],
+      "status_documentados": [
+        "200",
+        "400",
+        "401"
+      ],
+      "schema_esperado": {
+        "type": "object",
+        "properties": {
+          "token": {
+            "type": "string"
+          },
+          "tokenType": {
+            "type": "string",
+            "example": "Bearer"
+          },
+          "expiresIn": {
+            "type": "string",
+            "example": "1h"
+          },
+          "user": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "integer",
+                "example": 1
+              },
+              "name": {
+                "type": "string",
+                "example": "Nome do Usuário"
+              },
+              "email": {
+                "type": "string",
+                "example": "usuario@exemplo.com"
+              },
+              "createdAt": {
+                "type": "string",
+                "format": "date-time"
+              }
+            }
+          }
+        }
+      },
+      "content_type_esperado": "application/json",
+      "descricao_status": "Login realizado",
+      "requisicao": {
+        "metodo": "POST",
+        "url": "http://localhost:3000/auth/login",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "corpo": {
+          "email": "ana@compras.com",
+          "password": "senha123"
+        }
+      },
+      "resposta": {
+        "status": 200,
+        "content_type": "application/json; charset=utf-8",
+        "tempo_ms": 18,
+        "corpo_vazio": false,
+        "corpo_e_json": true,
+        "corpo": {
+          "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjEsImVtYWlsIjoiYW5hQGNvbXByYXMuY29tIiwibmFtZSI6IkFuYSBTb3V6YSIsImlhdCI6MTc5NjQwMjYwMCwiZXhwIjoxNzk2NDA2MjAwfQ.1O-X3PmW1Joyi0VFjOWQV4ExeVL0wikVeO9mdySOGNg",
+          "tokenType": "Bearer",
+          "expiresIn": "1h",
+          "user": {
+            "id": 1,
+            "name": "Ana Souza",
+            "email": "ana@compras.com",
+            "createdAt": "2026-12-04T16:42:10.539Z"
+          }
+        }
+      },
+      "status_recebido": "200",
+      "status_schema_aplicado": "200",
+      "schema_aplicado": {
+        "type": "object",
+        "properties": {
+          "token": {
+            "type": "string"
+          },
+          "tokenType": {
+            "type": "string",
+            "example": "Bearer"
+          },
+          "expiresIn": {
+            "type": "string",
+            "example": "1h"
+          },
+          "user": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "integer",
+                "example": 1
+              },
+              "name": {
+                "type": "string",
+                "example": "Nome do Usuário"
+              },
+              "email": {
+                "type": "string",
+                "example": "usuario@exemplo.com"
+              },
+              "createdAt": {
+                "type": "string",
+                "format": "date-time"
+              }
+            }
+          }
+        }
+      },
+      "resultado": "conforme"
+    },
+    {
+      "id": "CT07",
+      "titulo": "Login sem senha",
+      "operacao": "POST /auth/login",
+      "status_esperado": "400",
+      "como_provocar": "Corpo sem o campo obrigatório password",
+      "preparacao": false,
+      "executado": true,
+      "erros": [],
+      "avisos": [],
+      "status_documentados": [
+        "200",
+        "400",
+        "401"
+      ],
+      "schema_esperado": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string",
+            "example": "Dados de compra inválidos"
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "example": [
+              "items[0].quantity deve ser um inteiro maior que zero"
+            ]
+          },
+          "requestId": {
+            "type": "string",
+            "example": "0f8f7b9c-2f0e-4c9e-9f7e-1d2a3b4c5d6e"
+          }
+        }
+      },
+      "content_type_esperado": "application/json",
+      "descricao_status": "Requisição inválida",
+      "requisicao": {
+        "metodo": "POST",
+        "url": "http://localhost:3000/auth/login",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "corpo": {
+          "email": "ana@compras.com"
+        }
+      },
+      "resposta": {
+        "status": 400,
+        "content_type": "application/json; charset=utf-8",
+        "tempo_ms": 3,
+        "corpo_vazio": false,
+        "corpo_e_json": true,
+        "corpo": {
+          "error": "email e password são obrigatórios",
+          "requestId": "433d0454-0717-4784-970c-a54f9509e2f9"
+        }
+      },
+      "status_recebido": "400",
+      "status_schema_aplicado": "400",
+      "schema_aplicado": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string",
+            "example": "Dados de compra inválidos"
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "example": [
+              "items[0].quantity deve ser um inteiro maior que zero"
+            ]
+          },
+          "requestId": {
+            "type": "string",
+            "example": "0f8f7b9c-2f0e-4c9e-9f7e-1d2a3b4c5d6e"
+          }
+        }
+      },
+      "resultado": "conforme"
+    },
+    {
+      "id": "CT08",
+      "titulo": "Login com senha errada",
+      "operacao": "POST /auth/login",
+      "status_esperado": "401",
+      "como_provocar": "E-mail existente com senha incorreta",
+      "preparacao": false,
+      "executado": true,
+      "erros": [],
+      "avisos": [],
+      "status_documentados": [
+        "200",
+        "400",
+        "401"
+      ],
+      "schema_esperado": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string",
+            "example": "Dados de compra inválidos"
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "example": [
+              "items[0].quantity deve ser um inteiro maior que zero"
+            ]
+          },
+          "requestId": {
+            "type": "string",
+            "example": "0f8f7b9c-2f0e-4c9e-9f7e-1d2a3b4c5d6e"
+          }
+        }
+      },
+      "content_type_esperado": "application/json",
+      "descricao_status": "Email ou senha inválidos",
+      "requisicao": {
+        "metodo": "POST",
+        "url": "http://localhost:3000/auth/login",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "corpo": {
+          "email": "ana@compras.com",
+          "password": "senhaErrada"
+        }
+      },
+      "resposta": {
+        "status": 401,
+        "content_type": "application/json; charset=utf-8",
+        "tempo_ms": 18,
+        "corpo_vazio": false,
+        "corpo_e_json": true,
+        "corpo": {
+          "error": "Email ou senha inválidos",
+          "requestId": "05d5df4b-2a81-4beb-af86-997d6376ec5b"
+        }
+      },
+      "status_recebido": "401",
+      "status_schema_aplicado": "401",
+      "schema_aplicado": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string",
+            "example": "Dados de compra inválidos"
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "example": [
+              "items[0].quantity deve ser um inteiro maior que zero"
+            ]
+          },
+          "requestId": {
+            "type": "string",
+            "example": "0f8f7b9c-2f0e-4c9e-9f7e-1d2a3b4c5d6e"
+          }
+        }
+      },
+      "resultado": "conforme"
+    },
+    {
+      "id": "CT09",
+      "titulo": "Dados do usuário autenticado",
+      "operacao": "GET /auth/me",
+      "status_esperado": "200",
+      "como_provocar": "Token válido da Ana",
+      "preparacao": false,
+      "executado": true,
+      "erros": [],
+      "avisos": [],
+      "status_documentados": [
+        "200",
+        "401"
+      ],
+      "schema_esperado": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "example": 1
+          },
+          "name": {
+            "type": "string",
+            "example": "Nome do Usuário"
+          },
+          "email": {
+            "type": "string",
+            "example": "usuario@exemplo.com"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "content_type_esperado": "application/json",
+      "descricao_status": "Usuário autenticado",
+      "requisicao": {
+        "metodo": "GET",
+        "url": "http://localhost:3000/auth/me",
+        "headers": {
+          "Authorization": "Bearer eyJhbGciOiJIUzI1N…"
+        }
+      },
+      "resposta": {
+        "status": 200,
+        "content_type": "application/json; charset=utf-8",
+        "tempo_ms": 4,
+        "corpo_vazio": false,
+        "corpo_e_json": true,
+        "corpo": {
+          "id": 1,
+          "name": "Ana Souza",
+          "email": "ana@compras.com",
+          "createdAt": "2026-12-04T16:42:10.539Z"
+        }
+      },
+      "status_recebido": "200",
+      "status_schema_aplicado": "200",
+      "schema_aplicado": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "example": 1
+          },
+          "name": {
+            "type": "string",
+            "example": "Nome do Usuário"
+          },
+          "email": {
+            "type": "string",
+            "example": "usuario@exemplo.com"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "resultado": "conforme"
+    },
+    {
+      "id": "CT10",
+      "titulo": "Dados do usuário sem token",
+      "operacao": "GET /auth/me",
+      "status_esperado": "401",
+      "como_provocar": "Requisição sem header Authorization",
+      "preparacao": false,
+      "executado": true,
+      "erros": [],
+      "avisos": [],
+      "status_documentados": [
+        "200",
+        "401"
+      ],
+      "schema_esperado": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string",
+            "example": "Dados de compra inválidos"
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "example": [
+              "items[0].quantity deve ser um inteiro maior que zero"
+            ]
+          },
+          "requestId": {
+            "type": "string",
+            "example": "0f8f7b9c-2f0e-4c9e-9f7e-1d2a3b4c5d6e"
+          }
+        }
+      },
+      "content_type_esperado": "application/json",
+      "descricao_status": "Token ausente, inválido ou expirado",
+      "requisicao": {
+        "metodo": "GET",
+        "url": "http://localhost:3000/auth/me",
+        "headers": {}
+      },
+      "resposta": {
+        "status": 401,
+        "content_type": "application/json; charset=utf-8",
+        "tempo_ms": 3,
+        "corpo_vazio": false,
+        "corpo_e_json": true,
+        "corpo": {
+          "error": "Token de autenticação não informado. Use o header Authorization: Bearer <token>",
+          "requestId": "48dc98c1-8783-46b2-85e4-20f0f6761489"
+        }
+      },
+      "status_recebido": "401",
+      "status_schema_aplicado": "401",
+      "schema_aplicado": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string",
+            "example": "Dados de compra inválidos"
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "example": [
+              "items[0].quantity deve ser um inteiro maior que zero"
+            ]
+          },
+          "requestId": {
+            "type": "string",
+            "example": "0f8f7b9c-2f0e-4c9e-9f7e-1d2a3b4c5d6e"
+          }
+        }
+      },
+      "resultado": "conforme"
+    },
+    {
+      "id": "CT11",
+      "titulo": "Lista de produtos",
+      "operacao": "GET /products",
+      "status_esperado": "200",
+      "como_provocar": "Listagem sem filtros",
+      "preparacao": false,
+      "executado": true,
+      "erros": [],
+      "avisos": [],
+      "status_documentados": [
+        "200"
+      ],
+      "schema_esperado": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer",
+              "example": 1
+            },
+            "name": {
+              "type": "string",
+              "example": "Produto Exemplo"
+            },
+            "description": {
+              "type": "string",
+              "example": "Descrição do produto"
+            },
+            "price": {
+              "type": "number",
+              "example": 10
+            },
+            "stock": {
+              "type": "integer",
+              "example": 50
+            },
+            "createdAt": {
+              "type": "string",
+              "format": "date-time"
+            }
+          }
+        }
+      },
+      "content_type_esperado": "application/json",
+      "descricao_status": "Lista de produtos",
+      "requisicao": {
+        "metodo": "GET",
+        "url": "http://localhost:3000/products",
+        "headers": {}
+      },
+      "resposta": {
+        "status": 200,
+        "content_type": "application/json; charset=utf-8",
+        "tempo_ms": 2,
+        "corpo_vazio": false,
+        "corpo_e_json": true,
+        "corpo": [
+          {
+            "id": 1,
+            "name": "Arroz Integral 1kg",
+            "description": "Arroz integral tipo 1",
+            "price": 8.9,
+            "stock": 98,
+            "createdAt": "2026-12-04T16:42:10.571Z"
+          },
+          {
+            "id": 2,
+            "name": "Feijão Carioca 1kg",
+            "description": "Feijão carioca tipo 1",
+            "price": 7.5,
+            "stock": 79,
+            "createdAt": "2026-12-04T16:42:10.572Z"
+          },
+          {
+            "id": 3,
+            "name": "Café Torrado 500g",
+            "description": "Café torrado e moído",
+            "price": 18.9,
+            "stock": 49,
+            "createdAt": "2026-12-04T16:42:10.572Z"
+          },
+          {
+            "id": 4,
+            "name": "Leite Integral 1L",
+            "description": "Leite UHT integral",
+            "price": 5.49,
+            "stock": 114,
+            "createdAt": "2026-12-04T16:42:10.572Z"
+          },
+          {
+            "id": 5,
+            "name": "Azeite Extra Virgem 500ml",
+            "description": "Azeite de oliva extra virgem",
+            "price": 32.9,
+            "stock": 29,
+            "createdAt": "2026-12-04T16:42:10.572Z"
+          },
+          {
+            "id": 6,
+            "name": "Detergente 500ml",
+            "description": "Detergente líquido neutro",
+            "price": 2.99,
+            "stock": 197,
+            "createdAt": "2026-12-04T16:42:10.572Z"
+          },
+          {
+            "id": 7,
+            "name": "Papel Higiênico 12un",
+            "description": "Folha dupla",
+            "price": 21.9,
+            "stock": 39,
+            "createdAt": "2026-12-04T16:42:10.573Z"
+          },
+          {
+            "id": 8,
+            "name": "Chocolate ao Leite 90g",
+            "description": "Barra de chocolate ao leite",
+            "price": 6.5,
+            "stock": 0,
+            "createdAt": "2026-12-04T16:42:10.573Z"
+          }
+        ]
+      },
+      "status_recebido": "200",
+      "status_schema_aplicado": "200",
+      "schema_aplicado": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer",
+              "example": 1
+            },
+            "name": {
+              "type": "string",
+              "example": "Produto Exemplo"
+            },
+            "description": {
+              "type": "string",
+              "example": "Descrição do produto"
+            },
+            "price": {
+              "type": "number",
+              "example": 10
+            },
+            "stock": {
+              "type": "integer",
+              "example": 50
+            },
+            "createdAt": {
+              "type": "string",
+              "format": "date-time"
+            }
+          }
+        }
+      },
+      "resultado": "conforme"
+    },
+    {
+      "id": "CT12",
+      "titulo": "Cadastro de produto",
+      "operacao": "POST /products",
+      "status_esperado": "201",
+      "como_provocar": "Produto válido com token; o produto criado é usado nos testes de PUT/DELETE",
+      "preparacao": false,
+      "executado": true,
+      "erros": [],
+      "avisos": [],
+      "status_documentados": [
+        "201",
+        "400",
+        "401"
+      ],
+      "schema_esperado": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "example": 1
+          },
+          "name": {
+            "type": "string",
+            "example": "Produto Exemplo"
+          },
+          "description": {
+            "type": "string",
+            "example": "Descrição do produto"
+          },
+          "price": {
+            "type": "number",
+            "example": 10
+          },
+          "stock": {
+            "type": "integer",
+            "example": 50
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "content_type_esperado": "application/json",
+      "descricao_status": "Produto criado",
+      "requisicao": {
+        "metodo": "POST",
+        "url": "http://localhost:3000/products",
+        "headers": {
+          "Authorization": "Bearer eyJhbGciOiJIUzI1N…",
+          "Content-Type": "application/json"
+        },
+        "corpo": {
+          "name": "Produto Teste Schema",
+          "description": "Criado pelo teste de JSON Schema",
+          "price": 10.5,
+          "stock": 5
+        }
+      },
+      "resposta": {
+        "status": 201,
+        "content_type": "application/json; charset=utf-8",
+        "tempo_ms": 3,
+        "corpo_vazio": false,
+        "corpo_e_json": true,
+        "corpo": {
+          "id": 9,
+          "name": "Produto Teste Schema",
+          "description": "Criado pelo teste de JSON Schema",
+          "price": 10.5,
+          "stock": 5,
+          "createdAt": "2026-12-04T16:43:20.440Z"
+        }
+      },
+      "status_recebido": "201",
+      "status_schema_aplicado": "201",
+      "schema_aplicado": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "example": 1
+          },
+          "name": {
+            "type": "string",
+            "example": "Produto Exemplo"
+          },
+          "description": {
+            "type": "string",
+            "example": "Descrição do produto"
+          },
+          "price": {
+            "type": "number",
+            "example": 10
+          },
+          "stock": {
+            "type": "integer",
+            "example": 50
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "resultado": "conforme"
+    },
+    {
+      "id": "CT13",
+      "titulo": "Cadastro de produto sem nome",
+      "operacao": "POST /products",
+      "status_esperado": "400",
+      "como_provocar": "Corpo sem o campo obrigatório name",
+      "preparacao": false,
+      "executado": true,
+      "erros": [],
+      "avisos": [],
+      "status_documentados": [
+        "201",
+        "400",
+        "401"
+      ],
+      "schema_esperado": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string",
+            "example": "Dados de compra inválidos"
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "example": [
+              "items[0].quantity deve ser um inteiro maior que zero"
+            ]
+          },
+          "requestId": {
+            "type": "string",
+            "example": "0f8f7b9c-2f0e-4c9e-9f7e-1d2a3b4c5d6e"
+          }
+        }
+      },
+      "content_type_esperado": "application/json",
+      "descricao_status": "Requisição inválida",
+      "requisicao": {
+        "metodo": "POST",
+        "url": "http://localhost:3000/products",
+        "headers": {
+          "Authorization": "Bearer eyJhbGciOiJIUzI1N…",
+          "Content-Type": "application/json"
+        },
+        "corpo": {
+          "price": 10.5,
+          "stock": 5
+        }
+      },
+      "resposta": {
+        "status": 400,
+        "content_type": "application/json; charset=utf-8",
+        "tempo_ms": 3,
+        "corpo_vazio": false,
+        "corpo_e_json": true,
+        "corpo": {
+          "error": "Dados de produto inválidos",
+          "details": [
+            "name é obrigatório e deve ter ao menos 2 caracteres"
+          ],
+          "requestId": "df3529a3-43b8-405b-9021-0d0fa6fad925"
+        }
+      },
+      "status_recebido": "400",
+      "status_schema_aplicado": "400",
+      "schema_aplicado": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string",
+            "example": "Dados de compra inválidos"
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "example": [
+              "items[0].quantity deve ser um inteiro maior que zero"
+            ]
+          },
+          "requestId": {
+            "type": "string",
+            "example": "0f8f7b9c-2f0e-4c9e-9f7e-1d2a3b4c5d6e"
+          }
+        }
+      },
+      "resultado": "conforme"
+    },
+    {
+      "id": "CT14",
+      "titulo": "Cadastro de produto sem token",
+      "operacao": "POST /products",
+      "status_esperado": "401",
+      "como_provocar": "Requisição sem header Authorization",
+      "preparacao": false,
+      "executado": true,
+      "erros": [],
+      "avisos": [],
+      "status_documentados": [
+        "201",
+        "400",
+        "401"
+      ],
+      "schema_esperado": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string",
+            "example": "Dados de compra inválidos"
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "example": [
+              "items[0].quantity deve ser um inteiro maior que zero"
+            ]
+          },
+          "requestId": {
+            "type": "string",
+            "example": "0f8f7b9c-2f0e-4c9e-9f7e-1d2a3b4c5d6e"
+          }
+        }
+      },
+      "content_type_esperado": "application/json",
+      "descricao_status": "Token ausente, inválido ou expirado",
+      "requisicao": {
+        "metodo": "POST",
+        "url": "http://localhost:3000/products",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "corpo": {
+          "name": "Produto Teste Schema",
+          "price": 10.5,
+          "stock": 5
+        }
+      },
+      "resposta": {
+        "status": 401,
+        "content_type": "application/json; charset=utf-8",
+        "tempo_ms": 2,
+        "corpo_vazio": false,
+        "corpo_e_json": true,
+        "corpo": {
+          "error": "Token de autenticação não informado. Use o header Authorization: Bearer <token>",
+          "requestId": "26c0182a-626a-403a-93f2-c7e2ed860473"
+        }
+      },
+      "status_recebido": "401",
+      "status_schema_aplicado": "401",
+      "schema_aplicado": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string",
+            "example": "Dados de compra inválidos"
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "example": [
+              "items[0].quantity deve ser um inteiro maior que zero"
+            ]
+          },
+          "requestId": {
+            "type": "string",
+            "example": "0f8f7b9c-2f0e-4c9e-9f7e-1d2a3b4c5d6e"
+          }
+        }
+      },
+      "resultado": "conforme"
+    },
+    {
+      "id": "CT15",
+      "titulo": "Detalhe de produto existente",
+      "operacao": "GET /products/{id}",
+      "status_esperado": "200",
+      "como_provocar": "Produto 1 (Arroz Integral) do seed",
+      "preparacao": false,
+      "executado": true,
+      "erros": [],
+      "avisos": [],
+      "status_documentados": [
+        "200",
+        "400",
+        "404"
+      ],
+      "schema_esperado": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "example": 1
+          },
+          "name": {
+            "type": "string",
+            "example": "Produto Exemplo"
+          },
+          "description": {
+            "type": "string",
+            "example": "Descrição do produto"
+          },
+          "price": {
+            "type": "number",
+            "example": 10
+          },
+          "stock": {
+            "type": "integer",
+            "example": 50
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "content_type_esperado": "application/json",
+      "descricao_status": "Produto",
+      "requisicao": {
+        "metodo": "GET",
+        "url": "http://localhost:3000/products/1",
+        "headers": {}
+      },
+      "resposta": {
+        "status": 200,
+        "content_type": "application/json; charset=utf-8",
+        "tempo_ms": 1,
+        "corpo_vazio": false,
+        "corpo_e_json": true,
+        "corpo": {
+          "id": 1,
+          "name": "Arroz Integral 1kg",
+          "description": "Arroz integral tipo 1",
+          "price": 8.9,
+          "stock": 98,
+          "createdAt": "2026-12-04T16:42:10.571Z"
+        }
+      },
+      "status_recebido": "200",
+      "status_schema_aplicado": "200",
+      "schema_aplicado": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "example": 1
+          },
+          "name": {
+            "type": "string",
+            "example": "Produto Exemplo"
+          },
+          "description": {
+            "type": "string",
+            "example": "Descrição do produto"
+          },
+          "price": {
+            "type": "number",
+            "example": 10
+          },
+          "stock": {
+            "type": "integer",
+            "example": 50
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "resultado": "conforme"
+    },
+    {
+      "id": "CT16",
+      "titulo": "Detalhe de produto com id inválido",
+      "operacao": "GET /products/{id}",
+      "status_esperado": "400",
+      "como_provocar": "id não numérico",
+      "preparacao": false,
+      "executado": true,
+      "erros": [],
+      "avisos": [],
+      "status_documentados": [
+        "200",
+        "400",
+        "404"
+      ],
+      "schema_esperado": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string",
+            "example": "Dados de compra inválidos"
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "example": [
+              "items[0].quantity deve ser um inteiro maior que zero"
+            ]
+          },
+          "requestId": {
+            "type": "string",
+            "example": "0f8f7b9c-2f0e-4c9e-9f7e-1d2a3b4c5d6e"
+          }
+        }
+      },
+      "content_type_esperado": "application/json",
+      "descricao_status": "Requisição inválida",
+      "requisicao": {
+        "metodo": "GET",
+        "url": "http://localhost:3000/products/abc",
+        "headers": {}
+      },
+      "resposta": {
+        "status": 400,
+        "content_type": "application/json; charset=utf-8",
+        "tempo_ms": 2,
+        "corpo_vazio": false,
+        "corpo_e_json": true,
+        "corpo": {
+          "error": "id deve ser um inteiro positivo",
+          "requestId": "510117bb-00b6-4c74-9578-fed7287590c1"
+        }
+      },
+      "status_recebido": "400",
+      "status_schema_aplicado": "400",
+      "schema_aplicado": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string",
+            "example": "Dados de compra inválidos"
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "example": [
+              "items[0].quantity deve ser um inteiro maior que zero"
+            ]
+          },
+          "requestId": {
+            "type": "string",
+            "example": "0f8f7b9c-2f0e-4c9e-9f7e-1d2a3b4c5d6e"
+          }
+        }
+      },
+      "resultado": "conforme"
+    },
+    {
+      "id": "CT17",
+      "titulo": "Detalhe de produto inexistente",
+      "operacao": "GET /products/{id}",
+      "status_esperado": "404",
+      "como_provocar": "id fora do intervalo do seed",
+      "preparacao": false,
+      "executado": true,
+      "erros": [],
+      "avisos": [],
+      "status_documentados": [
+        "200",
+        "400",
+        "404"
+      ],
+      "schema_esperado": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string",
+            "example": "Dados de compra inválidos"
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "example": [
+              "items[0].quantity deve ser um inteiro maior que zero"
+            ]
+          },
+          "requestId": {
+            "type": "string",
+            "example": "0f8f7b9c-2f0e-4c9e-9f7e-1d2a3b4c5d6e"
+          }
+        }
+      },
+      "content_type_esperado": "application/json",
+      "descricao_status": "Recurso não encontrado",
+      "requisicao": {
+        "metodo": "GET",
+        "url": "http://localhost:3000/products/999999",
+        "headers": {}
+      },
+      "resposta": {
+        "status": 404,
+        "content_type": "application/json; charset=utf-8",
+        "tempo_ms": 2,
+        "corpo_vazio": false,
+        "corpo_e_json": true,
+        "corpo": {
+          "error": "Produto não encontrado",
+          "requestId": "2e3b4828-ccfe-4167-afde-793978e168a6"
+        }
+      },
+      "status_recebido": "404",
+      "status_schema_aplicado": "404",
+      "schema_aplicado": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string",
+            "example": "Dados de compra inválidos"
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "example": [
+              "items[0].quantity deve ser um inteiro maior que zero"
+            ]
+          },
+          "requestId": {
+            "type": "string",
+            "example": "0f8f7b9c-2f0e-4c9e-9f7e-1d2a3b4c5d6e"
+          }
+        }
+      },
+      "resultado": "conforme"
+    },
+    {
+      "id": "CT18",
+      "titulo": "Atualização do produto criado no teste",
+      "operacao": "PUT /products/{id}",
+      "status_esperado": "200",
+      "como_provocar": "Alteração de preço do produto criado em CT12",
+      "preparacao": false,
+      "executado": true,
+      "erros": [],
+      "avisos": [],
+      "status_documentados": [
+        "200",
+        "400",
+        "401",
+        "404"
+      ],
+      "schema_esperado": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "example": 1
+          },
+          "name": {
+            "type": "string",
+            "example": "Produto Exemplo"
+          },
+          "description": {
+            "type": "string",
+            "example": "Descrição do produto"
+          },
+          "price": {
+            "type": "number",
+            "example": 10
+          },
+          "stock": {
+            "type": "integer",
+            "example": 50
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "content_type_esperado": "application/json",
+      "descricao_status": "Produto atualizado",
+      "requisicao": {
+        "metodo": "PUT",
+        "url": "http://localhost:3000/products/9",
+        "headers": {
+          "Authorization": "Bearer eyJhbGciOiJIUzI1N…",
+          "Content-Type": "application/json"
+        },
+        "corpo": {
+          "price": 11.9
+        }
+      },
+      "resposta": {
+        "status": 200,
+        "content_type": "application/json; charset=utf-8",
+        "tempo_ms": 4,
+        "corpo_vazio": false,
+        "corpo_e_json": true,
+        "corpo": {
+          "id": 9,
+          "name": "Produto Teste Schema",
+          "description": "Criado pelo teste de JSON Schema",
+          "price": 11.9,
+          "stock": 5,
+          "createdAt": "2026-12-04T16:43:20.440Z"
+        }
+      },
+      "status_recebido": "200",
+      "status_schema_aplicado": "200",
+      "schema_aplicado": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "example": 1
+          },
+          "name": {
+            "type": "string",
+            "example": "Produto Exemplo"
+          },
+          "description": {
+            "type": "string",
+            "example": "Descrição do produto"
+          },
+          "price": {
+            "type": "number",
+            "example": 10
+          },
+          "stock": {
+            "type": "integer",
+            "example": 50
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "resultado": "conforme"
+    },
+    {
+      "id": "CT19",
+      "titulo": "Atualização sem campos",
+      "operacao": "PUT /products/{id}",
+      "status_esperado": "400",
+      "como_provocar": "Corpo vazio (exige ao menos um campo)",
+      "preparacao": false,
+      "executado": true,
+      "erros": [],
+      "avisos": [],
+      "status_documentados": [
+        "200",
+        "400",
+        "401",
+        "404"
+      ],
+      "schema_esperado": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string",
+            "example": "Dados de compra inválidos"
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "example": [
+              "items[0].quantity deve ser um inteiro maior que zero"
+            ]
+          },
+          "requestId": {
+            "type": "string",
+            "example": "0f8f7b9c-2f0e-4c9e-9f7e-1d2a3b4c5d6e"
+          }
+        }
+      },
+      "content_type_esperado": "application/json",
+      "descricao_status": "Requisição inválida",
+      "requisicao": {
+        "metodo": "PUT",
+        "url": "http://localhost:3000/products/9",
+        "headers": {
+          "Authorization": "Bearer eyJhbGciOiJIUzI1N…",
+          "Content-Type": "application/json"
+        },
+        "corpo": {}
+      },
+      "resposta": {
+        "status": 400,
+        "content_type": "application/json; charset=utf-8",
+        "tempo_ms": 2,
+        "corpo_vazio": false,
+        "corpo_e_json": true,
+        "corpo": {
+          "error": "Informe ao menos um campo para atualizar: name, description, price, stock",
+          "requestId": "0c397951-4c1f-404f-bd3f-1d38f03e79f8"
+        }
+      },
+      "status_recebido": "400",
+      "status_schema_aplicado": "400",
+      "schema_aplicado": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string",
+            "example": "Dados de compra inválidos"
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "example": [
+              "items[0].quantity deve ser um inteiro maior que zero"
+            ]
+          },
+          "requestId": {
+            "type": "string",
+            "example": "0f8f7b9c-2f0e-4c9e-9f7e-1d2a3b4c5d6e"
+          }
+        }
+      },
+      "resultado": "conforme"
+    },
+    {
+      "id": "CT20",
+      "titulo": "Atualização sem token",
+      "operacao": "PUT /products/{id}",
+      "status_esperado": "401",
+      "como_provocar": "Requisição sem header Authorization",
+      "preparacao": false,
+      "executado": true,
+      "erros": [],
+      "avisos": [],
+      "status_documentados": [
+        "200",
+        "400",
+        "401",
+        "404"
+      ],
+      "schema_esperado": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string",
+            "example": "Dados de compra inválidos"
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "example": [
+              "items[0].quantity deve ser um inteiro maior que zero"
+            ]
+          },
+          "requestId": {
+            "type": "string",
+            "example": "0f8f7b9c-2f0e-4c9e-9f7e-1d2a3b4c5d6e"
+          }
+        }
+      },
+      "content_type_esperado": "application/json",
+      "descricao_status": "Token ausente, inválido ou expirado",
+      "requisicao": {
+        "metodo": "PUT",
+        "url": "http://localhost:3000/products/9",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "corpo": {
+          "price": 11.9
+        }
+      },
+      "resposta": {
+        "status": 401,
+        "content_type": "application/json; charset=utf-8",
+        "tempo_ms": 2,
+        "corpo_vazio": false,
+        "corpo_e_json": true,
+        "corpo": {
+          "error": "Token de autenticação não informado. Use o header Authorization: Bearer <token>",
+          "requestId": "7c68f636-76af-42fc-89c3-0ab57795158e"
+        }
+      },
+      "status_recebido": "401",
+      "status_schema_aplicado": "401",
+      "schema_aplicado": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string",
+            "example": "Dados de compra inválidos"
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "example": [
+              "items[0].quantity deve ser um inteiro maior que zero"
+            ]
+          },
+          "requestId": {
+            "type": "string",
+            "example": "0f8f7b9c-2f0e-4c9e-9f7e-1d2a3b4c5d6e"
+          }
+        }
+      },
+      "resultado": "conforme"
+    },
+    {
+      "id": "CT21",
+      "titulo": "Atualização de produto inexistente",
+      "operacao": "PUT /products/{id}",
+      "status_esperado": "404",
+      "como_provocar": "id fora do intervalo do seed",
+      "preparacao": false,
+      "executado": true,
+      "erros": [],
+      "avisos": [],
+      "status_documentados": [
+        "200",
+        "400",
+        "401",
+        "404"
+      ],
+      "schema_esperado": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string",
+            "example": "Dados de compra inválidos"
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "example": [
+              "items[0].quantity deve ser um inteiro maior que zero"
+            ]
+          },
+          "requestId": {
+            "type": "string",
+            "example": "0f8f7b9c-2f0e-4c9e-9f7e-1d2a3b4c5d6e"
+          }
+        }
+      },
+      "content_type_esperado": "application/json",
+      "descricao_status": "Recurso não encontrado",
+      "requisicao": {
+        "metodo": "PUT",
+        "url": "http://localhost:3000/products/999999",
+        "headers": {
+          "Authorization": "Bearer eyJhbGciOiJIUzI1N…",
+          "Content-Type": "application/json"
+        },
+        "corpo": {
+          "price": 11.9
+        }
+      },
+      "resposta": {
+        "status": 404,
+        "content_type": "application/json; charset=utf-8",
+        "tempo_ms": 2,
+        "corpo_vazio": false,
+        "corpo_e_json": true,
+        "corpo": {
+          "error": "Produto não encontrado",
+          "requestId": "8a7500aa-fd7d-42ef-be5b-3245b0562b99"
+        }
+      },
+      "status_recebido": "404",
+      "status_schema_aplicado": "404",
+      "schema_aplicado": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string",
+            "example": "Dados de compra inválidos"
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "example": [
+              "items[0].quantity deve ser um inteiro maior que zero"
+            ]
+          },
+          "requestId": {
+            "type": "string",
+            "example": "0f8f7b9c-2f0e-4c9e-9f7e-1d2a3b4c5d6e"
+          }
+        }
+      },
+      "resultado": "conforme"
+    },
+    {
+      "id": "CT22",
+      "titulo": "Lista de compras da Ana",
+      "operacao": "GET /purchases",
+      "status_esperado": "200",
+      "como_provocar": "Token válido da Ana (possui compras 1 e 2)",
+      "preparacao": false,
+      "executado": true,
+      "erros": [],
+      "avisos": [],
+      "status_documentados": [
+        "200",
+        "401"
+      ],
+      "schema_esperado": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer",
+              "example": 4
+            },
+            "userId": {
+              "type": "integer",
+              "example": 1
+            },
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "productId": {
+                    "type": "integer",
+                    "example": 1
+                  },
+                  "productName": {
+                    "type": "string",
+                    "example": "Produto Exemplo"
+                  },
+                  "unitPrice": {
+                    "type": "number",
+                    "example": 10
+                  },
+                  "quantity": {
+                    "type": "integer",
+                    "example": 2
+                  },
+                  "subtotal": {
+                    "type": "number",
+                    "example": 20
+                  }
+                }
+              }
+            },
+            "paymentMethod": {
+              "type": "string",
+              "enum": [
+                "PIX",
+                "CREDIT_CARD",
+                "DEBIT_CARD",
+                "BOLETO"
+              ]
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "COMPLETED",
+                "CANCELLED"
+              ]
+            },
+            "total": {
+              "type": "number",
+              "example": 20
+            },
+            "createdAt": {
+              "type": "string",
+              "format": "date-time"
+            }
+          }
+        }
+      },
+      "content_type_esperado": "application/json",
+      "descricao_status": "Lista de compras",
+      "requisicao": {
+        "metodo": "GET",
+        "url": "http://localhost:3000/purchases",
+        "headers": {
+          "Authorization": "Bearer eyJhbGciOiJIUzI1N…"
+        }
+      },
+      "resposta": {
+        "status": 200,
+        "content_type": "application/json; charset=utf-8",
+        "tempo_ms": 2,
+        "corpo_vazio": false,
+        "corpo_e_json": true,
+        "corpo": [
+          {
+            "id": 1,
+            "userId": 1,
+            "items": [
+              {
+                "productId": 1,
+                "productName": "Arroz Integral 1kg",
+                "unitPrice": 8.9,
+                "quantity": 2,
+                "subtotal": 17.8
+              },
+              {
+                "productId": 2,
+                "productName": "Feijão Carioca 1kg",
+                "unitPrice": 7.5,
+                "quantity": 1,
+                "subtotal": 7.5
+              },
+              {
+                "productId": 4,
+                "productName": "Leite Integral 1L",
+                "unitPrice": 5.49,
+                "quantity": 6,
+                "subtotal": 32.94
+              }
+            ],
+            "paymentMethod": "PIX",
+            "status": "COMPLETED",
+            "total": 58.24,
+            "createdAt": "2026-12-04T16:42:10.574Z"
+          },
+          {
+            "id": 2,
+            "userId": 1,
+            "items": [
+              {
+                "productId": 3,
+                "productName": "Café Torrado 500g",
+                "unitPrice": 18.9,
+                "quantity": 1,
+                "subtotal": 18.9
+              },
+              {
+                "productId": 5,
+                "productName": "Azeite Extra Virgem 500ml",
+                "unitPrice": 32.9,
+                "quantity": 1,
+                "subtotal": 32.9
+              }
+            ],
+            "paymentMethod": "CREDIT_CARD",
+            "status": "COMPLETED",
+            "total": 51.8,
+            "createdAt": "2026-12-04T16:42:10.575Z"
+          }
+        ]
+      },
+      "status_recebido": "200",
+      "status_schema_aplicado": "200",
+      "schema_aplicado": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer",
+              "example": 4
+            },
+            "userId": {
+              "type": "integer",
+              "example": 1
+            },
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "productId": {
+                    "type": "integer",
+                    "example": 1
+                  },
+                  "productName": {
+                    "type": "string",
+                    "example": "Produto Exemplo"
+                  },
+                  "unitPrice": {
+                    "type": "number",
+                    "example": 10
+                  },
+                  "quantity": {
+                    "type": "integer",
+                    "example": 2
+                  },
+                  "subtotal": {
+                    "type": "number",
+                    "example": 20
+                  }
+                }
+              }
+            },
+            "paymentMethod": {
+              "type": "string",
+              "enum": [
+                "PIX",
+                "CREDIT_CARD",
+                "DEBIT_CARD",
+                "BOLETO"
+              ]
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "COMPLETED",
+                "CANCELLED"
+              ]
+            },
+            "total": {
+              "type": "number",
+              "example": 20
+            },
+            "createdAt": {
+              "type": "string",
+              "format": "date-time"
+            }
+          }
+        }
+      },
+      "resultado": "conforme"
+    },
+    {
+      "id": "CT23",
+      "titulo": "Lista de compras sem token",
+      "operacao": "GET /purchases",
+      "status_esperado": "401",
+      "como_provocar": "Requisição sem header Authorization",
+      "preparacao": false,
+      "executado": true,
+      "erros": [],
+      "avisos": [],
+      "status_documentados": [
+        "200",
+        "401"
+      ],
+      "schema_esperado": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string",
+            "example": "Dados de compra inválidos"
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "example": [
+              "items[0].quantity deve ser um inteiro maior que zero"
+            ]
+          },
+          "requestId": {
+            "type": "string",
+            "example": "0f8f7b9c-2f0e-4c9e-9f7e-1d2a3b4c5d6e"
+          }
+        }
+      },
+      "content_type_esperado": "application/json",
+      "descricao_status": "Token ausente, inválido ou expirado",
+      "requisicao": {
+        "metodo": "GET",
+        "url": "http://localhost:3000/purchases",
+        "headers": {}
+      },
+      "resposta": {
+        "status": 401,
+        "content_type": "application/json; charset=utf-8",
+        "tempo_ms": 3,
+        "corpo_vazio": false,
+        "corpo_e_json": true,
+        "corpo": {
+          "error": "Token de autenticação não informado. Use o header Authorization: Bearer <token>",
+          "requestId": "2c7f31a1-7597-49ec-8c0d-4d99fe5bad6f"
+        }
+      },
+      "status_recebido": "401",
+      "status_schema_aplicado": "401",
+      "schema_aplicado": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string",
+            "example": "Dados de compra inválidos"
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "example": [
+              "items[0].quantity deve ser um inteiro maior que zero"
+            ]
+          },
+          "requestId": {
+            "type": "string",
+            "example": "0f8f7b9c-2f0e-4c9e-9f7e-1d2a3b4c5d6e"
+          }
+        }
+      },
+      "resultado": "conforme"
+    },
+    {
+      "id": "CT24",
+      "titulo": "Compra de 1 Arroz Integral via PIX",
+      "operacao": "POST /purchases",
+      "status_esperado": "201",
+      "como_provocar": "Item válido com estoque; a compra criada é cancelada depois (devolve estoque)",
+      "preparacao": false,
+      "executado": true,
+      "erros": [],
+      "avisos": [],
+      "status_documentados": [
+        "201",
+        "400",
+        "401",
+        "404",
+        "422"
+      ],
+      "schema_esperado": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "example": 4
+          },
+          "userId": {
+            "type": "integer",
+            "example": 1
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "productId": {
+                  "type": "integer",
+                  "example": 1
+                },
+                "productName": {
+                  "type": "string",
+                  "example": "Produto Exemplo"
+                },
+                "unitPrice": {
+                  "type": "number",
+                  "example": 10
+                },
+                "quantity": {
+                  "type": "integer",
+                  "example": 2
+                },
+                "subtotal": {
+                  "type": "number",
+                  "example": 20
+                }
+              }
+            }
+          },
+          "paymentMethod": {
+            "type": "string",
+            "enum": [
+              "PIX",
+              "CREDIT_CARD",
+              "DEBIT_CARD",
+              "BOLETO"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "COMPLETED",
+              "CANCELLED"
+            ]
+          },
+          "total": {
+            "type": "number",
+            "example": 20
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "content_type_esperado": "application/json",
+      "descricao_status": "Compra realizada",
+      "requisicao": {
+        "metodo": "POST",
+        "url": "http://localhost:3000/purchases",
+        "headers": {
+          "Authorization": "Bearer eyJhbGciOiJIUzI1N…",
+          "Content-Type": "application/json"
+        },
+        "corpo": {
+          "items": [
+            {
+              "productId": 1,
+              "quantity": 1
+            }
+          ],
+          "paymentMethod": "PIX"
+        }
+      },
+      "resposta": {
+        "status": 201,
+        "content_type": "application/json; charset=utf-8",
+        "tempo_ms": 4,
+        "corpo_vazio": false,
+        "corpo_e_json": true,
+        "corpo": {
+          "id": 4,
+          "userId": 1,
+          "items": [
+            {
+              "productId": 1,
+              "productName": "Arroz Integral 1kg",
+              "unitPrice": 8.9,
+              "quantity": 1,
+              "subtotal": 8.9
+            }
+          ],
+          "paymentMethod": "PIX",
+          "status": "COMPLETED",
+          "total": 8.9,
+          "createdAt": "2026-12-04T16:43:20.470Z"
+        }
+      },
+      "status_recebido": "201",
+      "status_schema_aplicado": "201",
+      "schema_aplicado": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "example": 4
+          },
+          "userId": {
+            "type": "integer",
+            "example": 1
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "productId": {
+                  "type": "integer",
+                  "example": 1
+                },
+                "productName": {
+                  "type": "string",
+                  "example": "Produto Exemplo"
+                },
+                "unitPrice": {
+                  "type": "number",
+                  "example": 10
+                },
+                "quantity": {
+                  "type": "integer",
+                  "example": 2
+                },
+                "subtotal": {
+                  "type": "number",
+                  "example": 20
+                }
+              }
+            }
+          },
+          "paymentMethod": {
+            "type": "string",
+            "enum": [
+              "PIX",
+              "CREDIT_CARD",
+              "DEBIT_CARD",
+              "BOLETO"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "COMPLETED",
+              "CANCELLED"
+            ]
+          },
+          "total": {
+            "type": "number",
+            "example": 20
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "resultado": "conforme"
+    },
+    {
+      "id": "CT25",
+      "titulo": "Compra sem itens",
+      "operacao": "POST /purchases",
+      "status_esperado": "400",
+      "como_provocar": "Corpo sem o campo obrigatório items",
+      "preparacao": false,
+      "executado": true,
+      "erros": [],
+      "avisos": [],
+      "status_documentados": [
+        "201",
+        "400",
+        "401",
+        "404",
+        "422"
+      ],
+      "schema_esperado": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string",
+            "example": "Dados de compra inválidos"
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "example": [
+              "items[0].quantity deve ser um inteiro maior que zero"
+            ]
+          },
+          "requestId": {
+            "type": "string",
+            "example": "0f8f7b9c-2f0e-4c9e-9f7e-1d2a3b4c5d6e"
+          }
+        }
+      },
+      "content_type_esperado": "application/json",
+      "descricao_status": "Requisição inválida",
+      "requisicao": {
+        "metodo": "POST",
+        "url": "http://localhost:3000/purchases",
+        "headers": {
+          "Authorization": "Bearer eyJhbGciOiJIUzI1N…",
+          "Content-Type": "application/json"
+        },
+        "corpo": {
+          "paymentMethod": "PIX"
+        }
+      },
+      "resposta": {
+        "status": 400,
+        "content_type": "application/json; charset=utf-8",
+        "tempo_ms": 2,
+        "corpo_vazio": false,
+        "corpo_e_json": true,
+        "corpo": {
+          "error": "Dados de compra inválidos",
+          "details": [
+            "items é obrigatório e deve ser uma lista com ao menos 1 produto"
+          ],
+          "requestId": "b50c59b8-e41e-4b2d-9e39-64885f22e913"
+        }
+      },
+      "status_recebido": "400",
+      "status_schema_aplicado": "400",
+      "schema_aplicado": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string",
+            "example": "Dados de compra inválidos"
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "example": [
+              "items[0].quantity deve ser um inteiro maior que zero"
+            ]
+          },
+          "requestId": {
+            "type": "string",
+            "example": "0f8f7b9c-2f0e-4c9e-9f7e-1d2a3b4c5d6e"
+          }
+        }
+      },
+      "resultado": "conforme"
+    },
+    {
+      "id": "CT26",
+      "titulo": "Compra sem token",
+      "operacao": "POST /purchases",
+      "status_esperado": "401",
+      "como_provocar": "Requisição sem header Authorization",
+      "preparacao": false,
+      "executado": true,
+      "erros": [],
+      "avisos": [],
+      "status_documentados": [
+        "201",
+        "400",
+        "401",
+        "404",
+        "422"
+      ],
+      "schema_esperado": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string",
+            "example": "Dados de compra inválidos"
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "example": [
+              "items[0].quantity deve ser um inteiro maior que zero"
+            ]
+          },
+          "requestId": {
+            "type": "string",
+            "example": "0f8f7b9c-2f0e-4c9e-9f7e-1d2a3b4c5d6e"
+          }
+        }
+      },
+      "content_type_esperado": "application/json",
+      "descricao_status": "Token ausente, inválido ou expirado",
+      "requisicao": {
+        "metodo": "POST",
+        "url": "http://localhost:3000/purchases",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "corpo": {
+          "items": [
+            {
+              "productId": 1,
+              "quantity": 1
+            }
+          ],
+          "paymentMethod": "PIX"
+        }
+      },
+      "resposta": {
+        "status": 401,
+        "content_type": "application/json; charset=utf-8",
+        "tempo_ms": 2,
+        "corpo_vazio": false,
+        "corpo_e_json": true,
+        "corpo": {
+          "error": "Token de autenticação não informado. Use o header Authorization: Bearer <token>",
+          "requestId": "c0b2cb97-5be9-4d83-826f-ecfca2bee8a8"
+        }
+      },
+      "status_recebido": "401",
+      "status_schema_aplicado": "401",
+      "schema_aplicado": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string",
+            "example": "Dados de compra inválidos"
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "example": [
+              "items[0].quantity deve ser um inteiro maior que zero"
+            ]
+          },
+          "requestId": {
+            "type": "string",
+            "example": "0f8f7b9c-2f0e-4c9e-9f7e-1d2a3b4c5d6e"
+          }
+        }
+      },
+      "resultado": "conforme"
+    },
+    {
+      "id": "CT27",
+      "titulo": "Compra de produto inexistente",
+      "operacao": "POST /purchases",
+      "status_esperado": "404",
+      "como_provocar": "productId fora do intervalo do seed",
+      "preparacao": false,
+      "executado": true,
+      "erros": [],
+      "avisos": [],
+      "status_documentados": [
+        "201",
+        "400",
+        "401",
+        "404",
+        "422"
+      ],
+      "schema_esperado": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string",
+            "example": "Dados de compra inválidos"
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "example": [
+              "items[0].quantity deve ser um inteiro maior que zero"
+            ]
+          },
+          "requestId": {
+            "type": "string",
+            "example": "0f8f7b9c-2f0e-4c9e-9f7e-1d2a3b4c5d6e"
+          }
+        }
+      },
+      "content_type_esperado": "application/json",
+      "descricao_status": "Algum produto não existe",
+      "requisicao": {
+        "metodo": "POST",
+        "url": "http://localhost:3000/purchases",
+        "headers": {
+          "Authorization": "Bearer eyJhbGciOiJIUzI1N…",
+          "Content-Type": "application/json"
+        },
+        "corpo": {
+          "items": [
+            {
+              "productId": 999999,
+              "quantity": 1
+            }
+          ],
+          "paymentMethod": "PIX"
+        }
+      },
+      "resposta": {
+        "status": 404,
+        "content_type": "application/json; charset=utf-8",
+        "tempo_ms": 2,
+        "corpo_vazio": false,
+        "corpo_e_json": true,
+        "corpo": {
+          "error": "Não foi possível realizar a compra",
+          "details": [
+            "Produto 999999 não encontrado"
+          ],
+          "requestId": "c69df80b-ba3d-40ae-af42-d8784b4a6df2"
+        }
+      },
+      "status_recebido": "404",
+      "status_schema_aplicado": "404",
+      "schema_aplicado": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string",
+            "example": "Dados de compra inválidos"
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "example": [
+              "items[0].quantity deve ser um inteiro maior que zero"
+            ]
+          },
+          "requestId": {
+            "type": "string",
+            "example": "0f8f7b9c-2f0e-4c9e-9f7e-1d2a3b4c5d6e"
+          }
+        }
+      },
+      "resultado": "conforme"
+    },
+    {
+      "id": "CT28",
+      "titulo": "Compra sem estoque",
+      "operacao": "POST /purchases",
+      "status_esperado": "422",
+      "como_provocar": "Produto 8 (Chocolate) tem estoque 0 no seed",
+      "preparacao": false,
+      "executado": true,
+      "erros": [],
+      "avisos": [],
+      "status_documentados": [
+        "201",
+        "400",
+        "401",
+        "404",
+        "422"
+      ],
+      "schema_esperado": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string",
+            "example": "Dados de compra inválidos"
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "example": [
+              "items[0].quantity deve ser um inteiro maior que zero"
+            ]
+          },
+          "requestId": {
+            "type": "string",
+            "example": "0f8f7b9c-2f0e-4c9e-9f7e-1d2a3b4c5d6e"
+          }
+        }
+      },
+      "content_type_esperado": "application/json",
+      "descricao_status": "Estoque insuficiente",
+      "requisicao": {
+        "metodo": "POST",
+        "url": "http://localhost:3000/purchases",
+        "headers": {
+          "Authorization": "Bearer eyJhbGciOiJIUzI1N…",
+          "Content-Type": "application/json"
+        },
+        "corpo": {
+          "items": [
+            {
+              "productId": 8,
+              "quantity": 1
+            }
+          ],
+          "paymentMethod": "PIX"
+        }
+      },
+      "resposta": {
+        "status": 422,
+        "content_type": "application/json; charset=utf-8",
+        "tempo_ms": 2,
+        "corpo_vazio": false,
+        "corpo_e_json": true,
+        "corpo": {
+          "error": "Não foi possível realizar a compra",
+          "details": [
+            "Estoque insuficiente para \"Chocolate ao Leite 90g\" (disponível: 0, solicitado: 1)"
+          ],
+          "requestId": "d93db3e4-8637-4f6a-ba2d-19196e05123e"
+        }
+      },
+      "status_recebido": "422",
+      "status_schema_aplicado": "422",
+      "schema_aplicado": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string",
+            "example": "Dados de compra inválidos"
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "example": [
+              "items[0].quantity deve ser um inteiro maior que zero"
+            ]
+          },
+          "requestId": {
+            "type": "string",
+            "example": "0f8f7b9c-2f0e-4c9e-9f7e-1d2a3b4c5d6e"
+          }
+        }
+      },
+      "resultado": "conforme"
+    },
+    {
+      "id": "CT29",
+      "titulo": "Detalhe de compra da Ana",
+      "operacao": "GET /purchases/{id}",
+      "status_esperado": "200",
+      "como_provocar": "Compra 1 pertence à Ana no seed",
+      "preparacao": false,
+      "executado": true,
+      "erros": [],
+      "avisos": [],
+      "status_documentados": [
+        "200",
+        "400",
+        "401",
+        "404"
+      ],
+      "schema_esperado": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "example": 4
+          },
+          "userId": {
+            "type": "integer",
+            "example": 1
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "productId": {
+                  "type": "integer",
+                  "example": 1
+                },
+                "productName": {
+                  "type": "string",
+                  "example": "Produto Exemplo"
+                },
+                "unitPrice": {
+                  "type": "number",
+                  "example": 10
+                },
+                "quantity": {
+                  "type": "integer",
+                  "example": 2
+                },
+                "subtotal": {
+                  "type": "number",
+                  "example": 20
+                }
+              }
+            }
+          },
+          "paymentMethod": {
+            "type": "string",
+            "enum": [
+              "PIX",
+              "CREDIT_CARD",
+              "DEBIT_CARD",
+              "BOLETO"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "COMPLETED",
+              "CANCELLED"
+            ]
+          },
+          "total": {
+            "type": "number",
+            "example": 20
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "content_type_esperado": "application/json",
+      "descricao_status": "Compra",
+      "requisicao": {
+        "metodo": "GET",
+        "url": "http://localhost:3000/purchases/1",
+        "headers": {
+          "Authorization": "Bearer eyJhbGciOiJIUzI1N…"
+        }
+      },
+      "resposta": {
+        "status": 200,
+        "content_type": "application/json; charset=utf-8",
+        "tempo_ms": 3,
+        "corpo_vazio": false,
+        "corpo_e_json": true,
+        "corpo": {
+          "id": 1,
+          "userId": 1,
+          "items": [
+            {
+              "productId": 1,
+              "productName": "Arroz Integral 1kg",
+              "unitPrice": 8.9,
+              "quantity": 2,
+              "subtotal": 17.8
+            },
+            {
+              "productId": 2,
+              "productName": "Feijão Carioca 1kg",
+              "unitPrice": 7.5,
+              "quantity": 1,
+              "subtotal": 7.5
+            },
+            {
+              "productId": 4,
+              "productName": "Leite Integral 1L",
+              "unitPrice": 5.49,
+              "quantity": 6,
+              "subtotal": 32.94
+            }
+          ],
+          "paymentMethod": "PIX",
+          "status": "COMPLETED",
+          "total": 58.24,
+          "createdAt": "2026-12-04T16:42:10.574Z"
+        }
+      },
+      "status_recebido": "200",
+      "status_schema_aplicado": "200",
+      "schema_aplicado": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "example": 4
+          },
+          "userId": {
+            "type": "integer",
+            "example": 1
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "productId": {
+                  "type": "integer",
+                  "example": 1
+                },
+                "productName": {
+                  "type": "string",
+                  "example": "Produto Exemplo"
+                },
+                "unitPrice": {
+                  "type": "number",
+                  "example": 10
+                },
+                "quantity": {
+                  "type": "integer",
+                  "example": 2
+                },
+                "subtotal": {
+                  "type": "number",
+                  "example": 20
+                }
+              }
+            }
+          },
+          "paymentMethod": {
+            "type": "string",
+            "enum": [
+              "PIX",
+              "CREDIT_CARD",
+              "DEBIT_CARD",
+              "BOLETO"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "COMPLETED",
+              "CANCELLED"
+            ]
+          },
+          "total": {
+            "type": "number",
+            "example": 20
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "resultado": "conforme"
+    },
+    {
+      "id": "CT30",
+      "titulo": "Detalhe de compra com id inválido",
+      "operacao": "GET /purchases/{id}",
+      "status_esperado": "400",
+      "como_provocar": "id não numérico",
+      "preparacao": false,
+      "executado": true,
+      "erros": [],
+      "avisos": [],
+      "status_documentados": [
+        "200",
+        "400",
+        "401",
+        "404"
+      ],
+      "schema_esperado": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string",
+            "example": "Dados de compra inválidos"
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "example": [
+              "items[0].quantity deve ser um inteiro maior que zero"
+            ]
+          },
+          "requestId": {
+            "type": "string",
+            "example": "0f8f7b9c-2f0e-4c9e-9f7e-1d2a3b4c5d6e"
+          }
+        }
+      },
+      "content_type_esperado": "application/json",
+      "descricao_status": "Requisição inválida",
+      "requisicao": {
+        "metodo": "GET",
+        "url": "http://localhost:3000/purchases/abc",
+        "headers": {
+          "Authorization": "Bearer eyJhbGciOiJIUzI1N…"
+        }
+      },
+      "resposta": {
+        "status": 400,
+        "content_type": "application/json; charset=utf-8",
+        "tempo_ms": 3,
+        "corpo_vazio": false,
+        "corpo_e_json": true,
+        "corpo": {
+          "error": "id deve ser um inteiro positivo",
+          "requestId": "d04369b6-dbaf-4402-8d1c-b0016fd3a496"
+        }
+      },
+      "status_recebido": "400",
+      "status_schema_aplicado": "400",
+      "schema_aplicado": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string",
+            "example": "Dados de compra inválidos"
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "example": [
+              "items[0].quantity deve ser um inteiro maior que zero"
+            ]
+          },
+          "requestId": {
+            "type": "string",
+            "example": "0f8f7b9c-2f0e-4c9e-9f7e-1d2a3b4c5d6e"
+          }
+        }
+      },
+      "resultado": "conforme"
+    },
+    {
+      "id": "CT31",
+      "titulo": "Detalhe de compra sem token",
+      "operacao": "GET /purchases/{id}",
+      "status_esperado": "401",
+      "como_provocar": "Requisição sem header Authorization",
+      "preparacao": false,
+      "executado": true,
+      "erros": [],
+      "avisos": [],
+      "status_documentados": [
+        "200",
+        "400",
+        "401",
+        "404"
+      ],
+      "schema_esperado": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string",
+            "example": "Dados de compra inválidos"
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "example": [
+              "items[0].quantity deve ser um inteiro maior que zero"
+            ]
+          },
+          "requestId": {
+            "type": "string",
+            "example": "0f8f7b9c-2f0e-4c9e-9f7e-1d2a3b4c5d6e"
+          }
+        }
+      },
+      "content_type_esperado": "application/json",
+      "descricao_status": "Token ausente, inválido ou expirado",
+      "requisicao": {
+        "metodo": "GET",
+        "url": "http://localhost:3000/purchases/1",
+        "headers": {}
+      },
+      "resposta": {
+        "status": 401,
+        "content_type": "application/json; charset=utf-8",
+        "tempo_ms": 3,
+        "corpo_vazio": false,
+        "corpo_e_json": true,
+        "corpo": {
+          "error": "Token de autenticação não informado. Use o header Authorization: Bearer <token>",
+          "requestId": "f2340f72-14a5-42d0-acfc-ce8e3c60ffc8"
+        }
+      },
+      "status_recebido": "401",
+      "status_schema_aplicado": "401",
+      "schema_aplicado": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string",
+            "example": "Dados de compra inválidos"
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "example": [
+              "items[0].quantity deve ser um inteiro maior que zero"
+            ]
+          },
+          "requestId": {
+            "type": "string",
+            "example": "0f8f7b9c-2f0e-4c9e-9f7e-1d2a3b4c5d6e"
+          }
+        }
+      },
+      "resultado": "conforme"
+    },
+    {
+      "id": "CT32",
+      "titulo": "Detalhe de compra inexistente",
+      "operacao": "GET /purchases/{id}",
+      "status_esperado": "404",
+      "como_provocar": "id fora do intervalo do seed",
+      "preparacao": false,
+      "executado": true,
+      "erros": [],
+      "avisos": [],
+      "status_documentados": [
+        "200",
+        "400",
+        "401",
+        "404"
+      ],
+      "schema_esperado": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string",
+            "example": "Dados de compra inválidos"
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "example": [
+              "items[0].quantity deve ser um inteiro maior que zero"
+            ]
+          },
+          "requestId": {
+            "type": "string",
+            "example": "0f8f7b9c-2f0e-4c9e-9f7e-1d2a3b4c5d6e"
+          }
+        }
+      },
+      "content_type_esperado": "application/json",
+      "descricao_status": "Recurso não encontrado",
+      "requisicao": {
+        "metodo": "GET",
+        "url": "http://localhost:3000/purchases/999999",
+        "headers": {
+          "Authorization": "Bearer eyJhbGciOiJIUzI1N…"
+        }
+      },
+      "resposta": {
+        "status": 404,
+        "content_type": "application/json; charset=utf-8",
+        "tempo_ms": 2,
+        "corpo_vazio": false,
+        "corpo_e_json": true,
+        "corpo": {
+          "error": "Compra não encontrada",
+          "requestId": "2797975c-478c-422f-9d24-62b55c59335f"
+        }
+      },
+      "status_recebido": "404",
+      "status_schema_aplicado": "404",
+      "schema_aplicado": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string",
+            "example": "Dados de compra inválidos"
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "example": [
+              "items[0].quantity deve ser um inteiro maior que zero"
+            ]
+          },
+          "requestId": {
+            "type": "string",
+            "example": "0f8f7b9c-2f0e-4c9e-9f7e-1d2a3b4c5d6e"
+          }
+        }
+      },
+      "resultado": "conforme"
+    },
+    {
+      "id": "CT33",
+      "titulo": "Cancelamento da compra criada no teste",
+      "operacao": "PATCH /purchases/{id}/cancel",
+      "status_esperado": "200",
+      "como_provocar": "Compra criada em CT24, ainda ativa",
+      "preparacao": false,
+      "executado": true,
+      "erros": [],
+      "avisos": [],
+      "status_documentados": [
+        "200",
+        "401",
+        "404",
+        "409"
+      ],
+      "schema_esperado": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "example": 4
+          },
+          "userId": {
+            "type": "integer",
+            "example": 1
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "productId": {
+                  "type": "integer",
+                  "example": 1
+                },
+                "productName": {
+                  "type": "string",
+                  "example": "Produto Exemplo"
+                },
+                "unitPrice": {
+                  "type": "number",
+                  "example": 10
+                },
+                "quantity": {
+                  "type": "integer",
+                  "example": 2
+                },
+                "subtotal": {
+                  "type": "number",
+                  "example": 20
+                }
+              }
+            }
+          },
+          "paymentMethod": {
+            "type": "string",
+            "enum": [
+              "PIX",
+              "CREDIT_CARD",
+              "DEBIT_CARD",
+              "BOLETO"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "COMPLETED",
+              "CANCELLED"
+            ]
+          },
+          "total": {
+            "type": "number",
+            "example": 20
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "content_type_esperado": "application/json",
+      "descricao_status": "Compra cancelada",
+      "requisicao": {
+        "metodo": "PATCH",
+        "url": "http://localhost:3000/purchases/4/cancel",
+        "headers": {
+          "Authorization": "Bearer eyJhbGciOiJIUzI1N…"
+        }
+      },
+      "resposta": {
+        "status": 200,
+        "content_type": "application/json; charset=utf-8",
+        "tempo_ms": 3,
+        "corpo_vazio": false,
+        "corpo_e_json": true,
+        "corpo": {
+          "id": 4,
+          "userId": 1,
+          "items": [
+            {
+              "productId": 1,
+              "productName": "Arroz Integral 1kg",
+              "unitPrice": 8.9,
+              "quantity": 1,
+              "subtotal": 8.9
+            }
+          ],
+          "paymentMethod": "PIX",
+          "status": "CANCELLED",
+          "total": 8.9,
+          "createdAt": "2026-12-04T16:43:20.470Z"
+        }
+      },
+      "status_recebido": "200",
+      "status_schema_aplicado": "200",
+      "schema_aplicado": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "example": 4
+          },
+          "userId": {
+            "type": "integer",
+            "example": 1
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "productId": {
+                  "type": "integer",
+                  "example": 1
+                },
+                "productName": {
+                  "type": "string",
+                  "example": "Produto Exemplo"
+                },
+                "unitPrice": {
+                  "type": "number",
+                  "example": 10
+                },
+                "quantity": {
+                  "type": "integer",
+                  "example": 2
+                },
+                "subtotal": {
+                  "type": "number",
+                  "example": 20
+                }
+              }
+            }
+          },
+          "paymentMethod": {
+            "type": "string",
+            "enum": [
+              "PIX",
+              "CREDIT_CARD",
+              "DEBIT_CARD",
+              "BOLETO"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "COMPLETED",
+              "CANCELLED"
+            ]
+          },
+          "total": {
+            "type": "number",
+            "example": 20
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "resultado": "conforme"
+    },
+    {
+      "id": "CT34",
+      "titulo": "Cancelamento sem token",
+      "operacao": "PATCH /purchases/{id}/cancel",
+      "status_esperado": "401",
+      "como_provocar": "Requisição sem header Authorization",
+      "preparacao": false,
+      "executado": true,
+      "erros": [],
+      "avisos": [],
+      "status_documentados": [
+        "200",
+        "401",
+        "404",
+        "409"
+      ],
+      "schema_esperado": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string",
+            "example": "Dados de compra inválidos"
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "example": [
+              "items[0].quantity deve ser um inteiro maior que zero"
+            ]
+          },
+          "requestId": {
+            "type": "string",
+            "example": "0f8f7b9c-2f0e-4c9e-9f7e-1d2a3b4c5d6e"
+          }
+        }
+      },
+      "content_type_esperado": "application/json",
+      "descricao_status": "Token ausente, inválido ou expirado",
+      "requisicao": {
+        "metodo": "PATCH",
+        "url": "http://localhost:3000/purchases/4/cancel",
+        "headers": {}
+      },
+      "resposta": {
+        "status": 401,
+        "content_type": "application/json; charset=utf-8",
+        "tempo_ms": 1,
+        "corpo_vazio": false,
+        "corpo_e_json": true,
+        "corpo": {
+          "error": "Token de autenticação não informado. Use o header Authorization: Bearer <token>",
+          "requestId": "26f88499-a668-427b-b1fd-93574fe5ee91"
+        }
+      },
+      "status_recebido": "401",
+      "status_schema_aplicado": "401",
+      "schema_aplicado": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string",
+            "example": "Dados de compra inválidos"
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "example": [
+              "items[0].quantity deve ser um inteiro maior que zero"
+            ]
+          },
+          "requestId": {
+            "type": "string",
+            "example": "0f8f7b9c-2f0e-4c9e-9f7e-1d2a3b4c5d6e"
+          }
+        }
+      },
+      "resultado": "conforme"
+    },
+    {
+      "id": "CT35",
+      "titulo": "Cancelamento de compra inexistente",
+      "operacao": "PATCH /purchases/{id}/cancel",
+      "status_esperado": "404",
+      "como_provocar": "id fora do intervalo do seed",
+      "preparacao": false,
+      "executado": true,
+      "erros": [],
+      "avisos": [],
+      "status_documentados": [
+        "200",
+        "401",
+        "404",
+        "409"
+      ],
+      "schema_esperado": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string",
+            "example": "Dados de compra inválidos"
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "example": [
+              "items[0].quantity deve ser um inteiro maior que zero"
+            ]
+          },
+          "requestId": {
+            "type": "string",
+            "example": "0f8f7b9c-2f0e-4c9e-9f7e-1d2a3b4c5d6e"
+          }
+        }
+      },
+      "content_type_esperado": "application/json",
+      "descricao_status": "Recurso não encontrado",
+      "requisicao": {
+        "metodo": "PATCH",
+        "url": "http://localhost:3000/purchases/999999/cancel",
+        "headers": {
+          "Authorization": "Bearer eyJhbGciOiJIUzI1N…"
+        }
+      },
+      "resposta": {
+        "status": 404,
+        "content_type": "application/json; charset=utf-8",
+        "tempo_ms": 3,
+        "corpo_vazio": false,
+        "corpo_e_json": true,
+        "corpo": {
+          "error": "Compra não encontrada",
+          "requestId": "81fceaa7-5c2e-4f63-a010-c3920d1279dd"
+        }
+      },
+      "status_recebido": "404",
+      "status_schema_aplicado": "404",
+      "schema_aplicado": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string",
+            "example": "Dados de compra inválidos"
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "example": [
+              "items[0].quantity deve ser um inteiro maior que zero"
+            ]
+          },
+          "requestId": {
+            "type": "string",
+            "example": "0f8f7b9c-2f0e-4c9e-9f7e-1d2a3b4c5d6e"
+          }
+        }
+      },
+      "resultado": "conforme"
+    },
+    {
+      "id": "CT36",
+      "titulo": "Cancelamento de compra já cancelada",
+      "operacao": "PATCH /purchases/{id}/cancel",
+      "status_esperado": "409",
+      "como_provocar": "Compra de CT24 já cancelada em CT33",
+      "preparacao": false,
+      "executado": true,
+      "erros": [],
+      "avisos": [],
+      "status_documentados": [
+        "200",
+        "401",
+        "404",
+        "409"
+      ],
+      "schema_esperado": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string",
+            "example": "Dados de compra inválidos"
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "example": [
+              "items[0].quantity deve ser um inteiro maior que zero"
+            ]
+          },
+          "requestId": {
+            "type": "string",
+            "example": "0f8f7b9c-2f0e-4c9e-9f7e-1d2a3b4c5d6e"
+          }
+        }
+      },
+      "content_type_esperado": "application/json",
+      "descricao_status": "Compra já cancelada",
+      "requisicao": {
+        "metodo": "PATCH",
+        "url": "http://localhost:3000/purchases/4/cancel",
+        "headers": {
+          "Authorization": "Bearer eyJhbGciOiJIUzI1N…"
+        }
+      },
+      "resposta": {
+        "status": 409,
+        "content_type": "application/json; charset=utf-8",
+        "tempo_ms": 3,
+        "corpo_vazio": false,
+        "corpo_e_json": true,
+        "corpo": {
+          "error": "Compra já está cancelada",
+          "requestId": "66f192f9-bc86-42b8-b853-2f420cb57ba7"
+        }
+      },
+      "status_recebido": "409",
+      "status_schema_aplicado": "409",
+      "schema_aplicado": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string",
+            "example": "Dados de compra inválidos"
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "example": [
+              "items[0].quantity deve ser um inteiro maior que zero"
+            ]
+          },
+          "requestId": {
+            "type": "string",
+            "example": "0f8f7b9c-2f0e-4c9e-9f7e-1d2a3b4c5d6e"
+          }
+        }
+      },
+      "resultado": "conforme"
+    },
+    {
+      "id": "CT37",
+      "titulo": "Remoção sem token",
+      "operacao": "DELETE /products/{id}",
+      "status_esperado": "401",
+      "como_provocar": "Requisição sem header Authorization",
+      "preparacao": false,
+      "executado": true,
+      "erros": [],
+      "avisos": [],
+      "status_documentados": [
+        "204",
+        "401",
+        "404"
+      ],
+      "schema_esperado": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string",
+            "example": "Dados de compra inválidos"
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "example": [
+              "items[0].quantity deve ser um inteiro maior que zero"
+            ]
+          },
+          "requestId": {
+            "type": "string",
+            "example": "0f8f7b9c-2f0e-4c9e-9f7e-1d2a3b4c5d6e"
+          }
+        }
+      },
+      "content_type_esperado": "application/json",
+      "descricao_status": "Token ausente, inválido ou expirado",
+      "requisicao": {
+        "metodo": "DELETE",
+        "url": "http://localhost:3000/products/9",
+        "headers": {}
+      },
+      "resposta": {
+        "status": 401,
+        "content_type": "application/json; charset=utf-8",
+        "tempo_ms": 2,
+        "corpo_vazio": false,
+        "corpo_e_json": true,
+        "corpo": {
+          "error": "Token de autenticação não informado. Use o header Authorization: Bearer <token>",
+          "requestId": "f58d0be4-3d6b-4aab-ace3-a99be1e035a0"
+        }
+      },
+      "status_recebido": "401",
+      "status_schema_aplicado": "401",
+      "schema_aplicado": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string",
+            "example": "Dados de compra inválidos"
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "example": [
+              "items[0].quantity deve ser um inteiro maior que zero"
+            ]
+          },
+          "requestId": {
+            "type": "string",
+            "example": "0f8f7b9c-2f0e-4c9e-9f7e-1d2a3b4c5d6e"
+          }
+        }
+      },
+      "resultado": "conforme"
+    },
+    {
+      "id": "CT38",
+      "titulo": "Remoção de produto inexistente",
+      "operacao": "DELETE /products/{id}",
+      "status_esperado": "404",
+      "como_provocar": "id fora do intervalo do seed",
+      "preparacao": false,
+      "executado": true,
+      "erros": [],
+      "avisos": [],
+      "status_documentados": [
+        "204",
+        "401",
+        "404"
+      ],
+      "schema_esperado": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string",
+            "example": "Dados de compra inválidos"
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "example": [
+              "items[0].quantity deve ser um inteiro maior que zero"
+            ]
+          },
+          "requestId": {
+            "type": "string",
+            "example": "0f8f7b9c-2f0e-4c9e-9f7e-1d2a3b4c5d6e"
+          }
+        }
+      },
+      "content_type_esperado": "application/json",
+      "descricao_status": "Recurso não encontrado",
+      "requisicao": {
+        "metodo": "DELETE",
+        "url": "http://localhost:3000/products/999999",
+        "headers": {
+          "Authorization": "Bearer eyJhbGciOiJIUzI1N…"
+        }
+      },
+      "resposta": {
+        "status": 404,
+        "content_type": "application/json; charset=utf-8",
+        "tempo_ms": 3,
+        "corpo_vazio": false,
+        "corpo_e_json": true,
+        "corpo": {
+          "error": "Produto não encontrado",
+          "requestId": "92c071e1-5850-4057-ab91-bb56cb13fc5a"
+        }
+      },
+      "status_recebido": "404",
+      "status_schema_aplicado": "404",
+      "schema_aplicado": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string",
+            "example": "Dados de compra inválidos"
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "example": [
+              "items[0].quantity deve ser um inteiro maior que zero"
+            ]
+          },
+          "requestId": {
+            "type": "string",
+            "example": "0f8f7b9c-2f0e-4c9e-9f7e-1d2a3b4c5d6e"
+          }
+        }
+      },
+      "resultado": "conforme"
+    },
+    {
+      "id": "CT39",
+      "titulo": "Remoção do produto criado no teste",
+      "operacao": "DELETE /products/{id}",
+      "status_esperado": "204",
+      "como_provocar": "Produto criado em CT12 (não afeta dados do seed)",
+      "preparacao": false,
+      "executado": true,
+      "erros": [],
+      "avisos": [],
+      "status_documentados": [
+        "204",
+        "401",
+        "404"
+      ],
+      "schema_esperado": null,
+      "content_type_esperado": null,
+      "descricao_status": "Produto removido",
+      "requisicao": {
+        "metodo": "DELETE",
+        "url": "http://localhost:3000/products/9",
+        "headers": {
+          "Authorization": "Bearer eyJhbGciOiJIUzI1N…"
+        }
+      },
+      "resposta": {
+        "status": 204,
+        "content_type": "",
+        "tempo_ms": 2,
+        "corpo_vazio": true,
+        "corpo_e_json": false,
+        "corpo_texto": ""
+      },
+      "status_recebido": "204",
+      "status_schema_aplicado": "204",
+      "schema_aplicado": null,
+      "resultado": "conforme"
+    }
+  ]
+}

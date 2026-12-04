@@ -1,0 +1,16 @@
+{
+  "require": [
+    "dotenv/config"
+  ],
+  "timeout": 10000,
+  "reporter": "mochawesome",
+  "reporter-option": [
+    "reportDir=mochawesome-report",
+    "reportFilename=relatorio-testes-api",
+    "reportTitle=API de Compras - Testes automatizados",
+    "reportPageTitle=API de Compras - Testes automatizados",
+    "charts=true",
+    "code=true",
+    "inline=true"
+  ]
+}

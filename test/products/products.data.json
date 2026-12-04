@@ -1,0 +1,9 @@
+{
+  "idExistente": 1,
+  "idInexistente": 999999,
+  "idInvalido": "abc",
+  "produtoValido": { "name": "Produto Teste Automatizado", "description": "Criado pelos testes automatizados", "price": 10.5, "stock": 5 },
+  "produtoSemNome": { "price": 10.5, "stock": 5 },
+  "atualizacaoValida": { "price": 11.9 },
+  "atualizacaoVazia": {}
+}

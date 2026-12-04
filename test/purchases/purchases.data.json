@@ -1,0 +1,9 @@
+{
+  "idCompraDoUsuario": 1,
+  "idInexistente": 999999,
+  "idInvalido": "abc",
+  "compraValida": { "items": [{ "productId": 1, "quantity": 1 }], "paymentMethod": "PIX" },
+  "compraSemItens": { "paymentMethod": "PIX" },
+  "compraProdutoInexistente": { "items": [{ "productId": 999999, "quantity": 1 }], "paymentMethod": "PIX" },
+  "compraSemEstoque": { "items": [{ "productId": 8, "quantity": 1 }], "paymentMethod": "PIX" }
+}

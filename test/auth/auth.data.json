@@ -1,0 +1,7 @@
+{
+  "registerValido": { "name": "Teste Automatizado", "email": "auto{{timestamp}}@teste.com", "password": "senha123" },
+  "registerSemSenha": { "name": "Teste Automatizado", "email": "auto{{timestamp}}@teste.com" },
+  "registerEmailExistente": { "name": "Ana Souza", "email": "ana@compras.com", "password": "senha123" },
+  "loginSemSenha": { "email": "ana@compras.com" },
+  "loginSenhaErrada": { "email": "ana@compras.com", "password": "senhaErrada" }
+}
