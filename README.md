@@ -208,6 +208,29 @@ Por módulo: `npm run test:health`, `npm run test:auth`, `npm run test:products`
 
 O relatório HTML do Mochawesome é gerado em `mochawesome-report/relatorio-testes-api.html`.
 
+## Testes de performance (K6)
+
+Avaliam o fluxo principal (respostas 2XX) de todas as operações da API com os critérios do client:
+
+- **50 usuários virtuais** simultâneos, com **ramp up de 5s**, seguidos de 30s de carga sustentada.
+- **Threshold:** `p(95) < 200 ms` no geral e em cada operação (tag `operacao`).
+
+```
+k6/
+├── api-compras.test.js   # cenário: health → auth → products → purchases → limpeza
+└── helpers/              # reutilizáveis: config/options, cliente HTTP tagueado, auth, products, purchases, health
+```
+
+Cada iteração cadastra o próprio usuário e o próprio produto (estoque 1000), compra, cancela e remove o produto, para não esgotar estoques nem inflar a listagem de compras.
+
+Com a API rodando (`npm start`), em outro terminal (PowerShell):
+
+```powershell
+$env:K6_WEB_DASHBOARD="true"; $env:K6_WEB_DASHBOARD_EXPORT="k6/relatorios/relatorio-k6.html"; k6 run k6/api-compras.test.js
+```
+
+O relatório HTML é gerado em `k6/relatorios/relatorio-k6.html`. Opcionais: `-e BASE_URL=http://host:porta` e `-e DURACAO=1m`. O K6 sai com código `99` quando algum threshold é violado.
+
 ## Logs
 
 Cada camada usa seu próprio logger, identificado no formato `CAMADA:Componente`:
